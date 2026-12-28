@@ -18,21 +18,31 @@
       <a href="/" class="brand">
         <span class="brand-mark">[!]</span>
         <span class="brand-name">CURSED<span class="accent">CODE</span></span>
-        <span class="brand-tag">ARCHIVE v0.1</span>
+        <span class="brand-tag">ARCHIVE v0.2</span>
       </a>
       <div class="header-actions">
         <span class="live-pill">
           <span class="pulse-dot"></span>
-          <span>已收录 <strong id="total-count">12</strong> 件异端样本</span>
+          <span>已收录 <strong id="total-count">...</strong> 件异端样本</span>
         </span>
-        <button id="random-btn" class="btn-acid" type="button">
-          ⚡ 随机抽一个癫狂项目
+        <button id="random-btn" class="btn-outline" type="button">
+          🎲 随机抽一个
         </button>
+        <button id="open-submit-btn" class="btn-acid" type="button">
+          + 投稿离谱项目
+        </button>
+        <div id="auth-bar" class="auth-bar">
+          <button id="signin-btn" class="btn-outline btn-sm" type="button">Sign in with Google</button>
+        </div>
       </div>
     </div>
   </header>
 
   <main>
+    <div id="status-banner" class="container" hidden>
+      <div class="status-alert" role="alert" id="status-banner-content"></div>
+    </div>
+
     <section class="hero">
       <div class="container">
         <div class="hero-kicker">
@@ -72,8 +82,9 @@
               <label for="sort-select">排序：</label>
               <select id="sort-select">
                 <option value="madness">按癫狂指数 ↓</option>
+                <option value="votes">按投票热度 ↓</option>
                 <option value="genius">按硬核程度 ↓</option>
-                <option value="name">按名称 A-Z</option>
+                <option value="newest">按最新收录 ↓</option>
               </select>
             </div>
           </div>
@@ -84,15 +95,15 @@
     <section class="archive-section">
       <div class="container">
         <div class="section-meta">
-          <h2 class="section-heading">馆藏首批异端样本</h2>
-          <span id="result-meta" class="result-meta">显示 12 / 12 个项目</span>
+          <h2 class="section-heading">馆藏异端样本</h2>
+          <span id="result-meta" class="result-meta">正在同步档案库...</span>
         </div>
 
         <div id="cards-grid" class="cards-grid" aria-live="polite"></div>
 
         <div id="empty-state" class="empty-state" hidden>
           <p class="empty-code">ERR_TOO_NORMAL_404</p>
-          <p>没有找到匹配的癫狂项目。换个更离谱的词试试，或者直接随机抽一个？</p>
+          <p>没有找到匹配的癫狂项目。换个更离谱的词试试，或者直接投稿一个？</p>
           <button id="empty-reset-btn" class="btn-outline" type="button">重置筛选</button>
         </div>
       </div>
@@ -118,8 +129,8 @@
             </article>
             <article class="roadmap-card">
               <span class="roadmap-num">03</span>
-              <h3>赛博异端博物馆</h3>
-              <p>支持语义搜索、按整活流派漫游与社区投稿，把互联网最迷人的失控创造力归档保存。</p>
+              <h3>社区共创博物馆</h3>
+              <p>开放社区投稿与投票，把互联网最迷人的失控创造力实时归档保存。</p>
             </article>
           </div>
         </div>
@@ -136,6 +147,7 @@
     </div>
   </footer>
 
+  <!-- Random Spotlight Modal -->
   <dialog id="spotlight-modal" class="spotlight-modal">
     <div class="modal-card">
       <div class="modal-top">
@@ -150,6 +162,78 @@
     </div>
   </dialog>
 
-  <script src="/app.js"></script>
+  <!-- Submit Project Modal -->
+  <dialog id="submit-modal" class="spotlight-modal">
+    <form id="submit-form" class="modal-card" method="dialog">
+      <div class="modal-top">
+        <span class="mono-label">// SUBMIT CURSED PROJECT</span>
+        <button id="submit-close" class="modal-close" type="button" aria-label="关闭">✕</button>
+      </div>
+
+      <h3 class="modal-heading">投稿一个离经叛道的软件项目</h3>
+      <p class="modal-sub">提交时如未登录，将自动弹出 Google 登录以记录贡献者身份。</p>
+
+      <div class="form-grid">
+        <label class="field">
+          <span>项目名称 *</span>
+          <input id="f-name" name="name" type="text" required maxlength="80" placeholder="例如：Excel 跑 DOOM / 猫咪键盘锁" />
+        </label>
+
+        <label class="field">
+          <span>分类 *</span>
+          <select id="f-category" name="category" required>
+            <option value="stunt">硬核整活</option>
+            <option value="lang">奇葩语言</option>
+            <option value="anti">反人类设计</option>
+            <option value="art">赛博行为艺术</option>
+          </select>
+        </label>
+
+        <label class="field field-full">
+          <span>一句话暴论（Tagline）*</span>
+          <input id="f-tagline" name="tagline" type="text" required maxlength="140" placeholder="用一句话概括它有多离谱" />
+        </label>
+
+        <label class="field field-full">
+          <span>详细介绍 *</span>
+          <textarea id="f-description" name="description" rows="3" required maxlength="1000" placeholder="它到底干了什么？为什么说它离经叛道又让人拍案叫绝？"></textarea>
+        </label>
+
+        <label class="field field-full">
+          <span>项目链接（GitHub / 官网）*</span>
+          <input id="f-url" name="url" type="url" required maxlength="500" placeholder="https://github.com/..." />
+        </label>
+
+        <label class="field">
+          <span>档案评语 *</span>
+          <input id="f-verdict" name="verdict" type="text" required maxlength="100" placeholder="例如：实用性为负，整活拉满" />
+        </label>
+
+        <label class="field">
+          <span>标签（逗号分隔，最多 8 个）</span>
+          <input id="f-tags" name="tags" type="text" maxlength="160" placeholder="开源, 脑洞, 硬件" />
+        </label>
+
+        <label class="field">
+          <span>癫狂度（1–100）：<strong id="f-madness-val">90</strong></span>
+          <input id="f-madness" name="madness" type="range" min="1" max="100" value="90" />
+        </label>
+
+        <label class="field">
+          <span>硬核度（1–100）：<strong id="f-genius-val">85</strong></span>
+          <input id="f-genius" name="genius" type="range" min="1" max="100" value="85" />
+        </label>
+      </div>
+
+      <p id="submit-error" class="form-error" hidden></p>
+
+      <div class="modal-footer">
+        <button id="submit-save-btn" class="btn-acid" type="submit">🚀 提交入馆</button>
+        <button id="submit-cancel-btn" class="btn-outline" type="button">取消</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script type="module" src="/app.js"></script>
 </body>
 </html>

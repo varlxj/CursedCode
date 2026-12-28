@@ -1,168 +1,54 @@
-const CURSED_PROJECTS = [
-  {
-    id: 'templeos',
-    name: 'TempleOS',
-    category: 'stunt',
-    categoryLabel: '硬核整活',
-    madness: 100,
-    genius: 99,
-    tagline: '单人手搓十年的 64 位操作系统 + 自研 HolyC 语言',
-    description: '由传奇程序员 Terry A. Davis 独自编写超过 10 万行代码完成：包含完整内核、编译器、3D 图形库、飞行模拟器和“上帝随机数神谕”，硬性规定分辨率锁定 640×480、16 色、永不联网。',
-    verdict: '天才与疯子的终极纪念碑',
-    tags: ['OS', 'HolyC', '640x480', '单人神作'],
-    url: 'https://templeos.org/',
-  },
-  {
-    id: 'doom-pdf',
-    name: 'DoomPDF / 万物皆可 DOOM',
-    category: 'stunt',
-    categoryLabel: '硬核整活',
-    madness: 96,
-    genius: 95,
-    tagline: '在 PDF 文件、验孕棒和大肠杆菌上运行 DOOM',
-    description: '只要有屏幕（甚至没有屏幕），程序员就能在上面跑 1993 年的《毁灭战士》。DoomPDF 利用 PDF 内置的受限 JS 引擎与表单按钮，硬生生在一个文档里跑出了可玩的 3D 射击游戏。',
-    verdict: '计算机界的宇宙常数',
-    tags: ['DOOM', 'PDF', '移植狂魔', 'WASM'],
-    url: 'https://github.com/ading2210/doompdf',
-  },
-  {
-    id: 'suicide-linux',
-    name: 'Suicide Linux',
-    category: 'anti',
-    categoryLabel: '反人类设计',
-    madness: 98,
-    genius: 72,
-    tagline: '打错任意一条命令，系统立刻帮你执行 rm -rf /',
-    description: '把 bash 的 command_not_found 钩子改成了删库跑路。每一次敲键盘都是一场俄罗斯轮盘赌，专治手滑党和盲打不看屏幕的自信工程师。',
-    verdict: '史上最严厉的打字教练',
-    tags: ['Linux', '俄罗斯轮盘', 'Shell', '高危'],
-    url: 'https://qntm.org/suicide',
-  },
-  {
-    id: 'malbolge',
-    name: 'Malbolge',
-    category: 'lang',
-    categoryLabel: '奇葩语言',
-    madness: 99,
-    genius: 94,
-    tagline: '故意设计成“几乎不可能被人类写出代码”的语言',
-    description: '以但丁《神曲》第八层地狱命名。使用三进制虚拟机、自修改指令和反直觉加密表，发布整整两年后，人类才靠搜索算法勉强生成了第一个 Hello World。',
-    verdict: '精神污染级图灵完备',
-    tags: ['Esoteric', '三进制', '反人类', '地狱'],
-    url: 'https://esolangs.org/wiki/Malbolge',
-  },
-  {
-    id: 'whitespace',
-    name: 'Whitespace',
-    category: 'lang',
-    categoryLabel: '奇葩语言',
-    madness: 91,
-    genius: 84,
-    tagline: '只认空格、Tab 和换行符的编程语言',
-    description: '所有你看得见的字母、数字和符号都会被编译器当成注释忽略。你可以把一段完整程序藏在另一门语言的源代码空白处，表面上是 Python，暗地里在跑别的逻辑。',
-    verdict: '空气写代码，肉眼全瞎',
-    tags: ['隐写术', '空白字符', 'Esoteric'],
-    url: 'https://en.wikipedia.org/wiki/Whitespace_(programming_language)',
-  },
-  {
-    id: 'arnoldc',
-    name: 'ArnoldC',
-    category: 'lang',
-    categoryLabel: '奇葩语言',
-    madness: 86,
-    genius: 78,
-    tagline: '所有关键字都是施瓦辛格电影台词的语言',
-    description: '程序以 IT\'S SHOWTIME 开始，以 YOU HAVE BEEN TERMINATED 结束；打印输出叫 TALK TO THE HAND，布尔值 False 叫 I LIED。写代码像在片场吼台词。',
-    verdict: '肌肉感最强的编译器',
-    tags: ['施瓦辛格', '台词编程', 'JVM'],
-    url: 'https://github.com/lhartikk/ArnoldC',
-  },
-  {
-    id: 'piet',
-    name: 'Piet',
-    category: 'art',
-    categoryLabel: '赛博行为艺术',
-    madness: 90,
-    genius: 92,
-    tagline: '源代码长成蒙德里安抽象画的编程语言',
-    description: '没有一行文本。解释器像画廊观众一样在像素色块之间游走，根据相邻色块的色相与明度差值来执行压栈、加减和跳转。你的程序既能运行，也能直接挂进美术馆。',
-    verdict: '代码即当代艺术',
-    tags: ['像素画', '蒙德里安', '视觉编程'],
-    url: 'https://www.dangermouse.net/esoteric/piet.html',
-  },
-  {
-    id: 'pointer-pointer',
-    name: 'Pointer Pointer',
-    category: 'art',
-    categoryLabel: '赛博行为艺术',
-    madness: 84,
-    genius: 76,
-    tagline: '无论你鼠标停在哪里，总有真人照片精准指着它',
-    description: '把鼠标停在屏幕任意坐标，等待半秒，网站就会调出一张真实派对抓拍照片，里面恰好有人的手指精准戳在你的光标位置上。毫无用处，但让人停不下来。',
-    verdict: '互联网最纯粹的快乐废品',
-    tags: ['无用网站', '交互整活', 'Web'],
-    url: 'https://pointerpointer.com/',
-  },
-  {
-    id: 'is-thirteen',
-    name: 'is-thirteen',
-    category: 'art',
-    categoryLabel: '赛博行为艺术',
-    madness: 88,
-    genius: 70,
-    tagline: '极其认真地判断一个东西“是不是 13”的开源包',
-    description: '讽刺现代依赖地狱的巅峰之作：不仅支持数字 13，还支持罗马数字 XIII、泰勒·斯威夫特幸运数、甚至“差不多是 13”，并配有完整单元测试与几百个离谱 PR。',
-    verdict: '前端生态的黑色幽默',
-    tags: ['npm', '讽刺艺术', '过度工程'],
-    url: 'https://github.com/jezen/is-thirteen',
-  },
-  {
-    id: 'bad-apple',
-    name: 'Bad Apple!! on Anything',
-    category: 'stunt',
-    categoryLabel: '硬核整活',
-    madness: 93,
-    genius: 91,
-    tagline: '在任务管理器、Excel、示波器和红石电路里放 MV',
-    description: '如果说 DOOM 是图形硬件的试金石，那黑白剪影动画《Bad Apple!!》就是一切非显示设备的终极折磨：有人用上万个记事本窗口、甚至扫雷格子把整首歌播完了。',
-    verdict: '极客浪漫主义的集体狂欢',
-    tags: ['BadApple', '黑白渲染', '跨媒介'],
-    url: 'https://github.com/topics/bad-apple',
-  },
-  {
-    id: 'bad-ui-battles',
-    name: 'r/badUIbattles 电话号码选择器',
-    category: 'anti',
-    categoryLabel: '反人类设计',
-    madness: 94,
-    genius: 82,
-    tagline: '用重力弹珠、摩尔斯电码或随机掷骰子输入手机号',
-    description: '聚集了全网最缺德的前端设计师：想调音量？先用抛物线大炮把滑块打到 50%；想选出生年份？请从公元 1 年开始一帧一帧慢慢滚。',
-    verdict: '用户体验的逆向天花板',
-    tags: ['UI', '交互整活', '前端恶搞'],
-    url: 'https://www.reddit.com/r/badUIbattles/',
-  },
-  {
-    id: 'css-turing',
-    name: 'Pure CSS Rule 110',
-    category: 'stunt',
-    categoryLabel: '硬核整活',
-    madness: 89,
-    genius: 96,
-    tagline: '零 JavaScript，仅靠 HTML + CSS 实现图灵完备',
-    description: '谁说 CSS 不是编程语言？硬核玩家利用 checkbox 状态机与相邻兄弟选择器，纯样式表实现了 Rule 110 元胞自动机——理论上你能用 CSS 跑任何可计算程序。',
-    verdict: '前端面试官看完沉默了',
-    tags: ['CSS', '图灵完备', '无JS'],
-    url: 'https://eli.fox-epste.in/rule110-full.html',
-  },
-];
+import { initializeApp } from 'https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js';
+import {
+  getAuth,
+  GoogleAuthProvider,
+  signInWithPopup,
+  signOut,
+  onAuthStateChanged,
+} from 'https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js';
+import {
+  getFirestore,
+  collection,
+  doc,
+  addDoc,
+  setDoc,
+  deleteDoc,
+  onSnapshot,
+  query,
+  orderBy,
+} from 'https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js';
+
+const CATEGORY_LABELS = {
+  lang: '奇葩语言',
+  stunt: '硬核整活',
+  anti: '反人类设计',
+  art: '赛博行为艺术',
+};
+
+const OperationType = {
+  CREATE: 'create',
+  UPDATE: 'update',
+  DELETE: 'delete',
+  LIST: 'list',
+  GET: 'get',
+  WRITE: 'write',
+};
 
 const state = {
+  projects: [],
+  votesByProject: new Map(),
+  myVotes: new Set(),
+  user: null,
   query: '',
   category: 'all',
   sort: 'madness',
+  loaded: false,
 };
 
+let auth = null;
+let db = null;
+
+// DOM elements
 const cardsGrid = document.getElementById('cards-grid');
 const emptyState = document.getElementById('empty-state');
 const resultMeta = document.getElementById('result-meta');
@@ -172,6 +58,9 @@ const clearBtn = document.getElementById('clear-btn');
 const categoryPills = document.getElementById('category-pills');
 const sortSelect = document.getElementById('sort-select');
 const emptyResetBtn = document.getElementById('empty-reset-btn');
+const authBar = document.getElementById('auth-bar');
+const statusBanner = document.getElementById('status-banner');
+const statusBannerContent = document.getElementById('status-banner-content');
 
 const randomBtn = document.getElementById('random-btn');
 const modal = document.getElementById('spotlight-modal');
@@ -180,10 +69,20 @@ const modalLink = document.getElementById('modal-link');
 const modalClose = document.getElementById('modal-close');
 const modalReroll = document.getElementById('modal-reroll');
 
-totalCount.textContent = String(CURSED_PROJECTS.length);
+const openSubmitBtn = document.getElementById('open-submit-btn');
+const submitModal = document.getElementById('submit-modal');
+const submitForm = document.getElementById('submit-form');
+const submitClose = document.getElementById('submit-close');
+const submitCancelBtn = document.getElementById('submit-cancel-btn');
+const submitSaveBtn = document.getElementById('submit-save-btn');
+const submitError = document.getElementById('submit-error');
+const fMadness = document.getElementById('f-madness');
+const fMadnessVal = document.getElementById('f-madness-val');
+const fGenius = document.getElementById('f-genius');
+const fGeniusVal = document.getElementById('f-genius-val');
 
 function escapeHtml(str) {
-  return String(str)
+  return String(str ?? '')
     .replaceAll('&', '&amp;')
     .replaceAll('<', '&lt;')
     .replaceAll('>', '&gt;')
@@ -191,10 +90,103 @@ function escapeHtml(str) {
     .replaceAll("'", '&#39;');
 }
 
+function showBanner(htmlMessage) {
+  statusBannerContent.innerHTML = htmlMessage;
+  statusBanner.hidden = false;
+}
+
+function hideBanner() {
+  statusBanner.hidden = true;
+}
+
+function handleFirestoreError(error, operationType, path) {
+  const u = auth?.currentUser;
+  const errInfo = {
+    error: error instanceof Error ? error.message : String(error),
+    operationType,
+    path,
+    authInfo: {
+      userId: u?.uid ?? null,
+      email: u?.email ?? null,
+      emailVerified: u?.emailVerified ?? null,
+      isAnonymous: u?.isAnonymous ?? null,
+      tenantId: u?.tenantId ?? null,
+      providerInfo:
+        u?.providerData?.map((p) => ({
+          providerId: p.providerId,
+          email: p.email,
+        })) || [],
+    },
+  };
+  console.error('Firestore Error: ', JSON.stringify(errInfo));
+  showBanner(`<span>数据操作失败：${escapeHtml(errInfo.error)}</span>`);
+  throw new Error(JSON.stringify(errInfo));
+}
+
+async function ensureSignedIn() {
+  if (!auth) throw new Error('认证服务尚未就绪');
+  if (auth.currentUser) return auth.currentUser;
+
+  const standaloneUrl = new URL(window.location.href);
+  if (standaloneUrl.hostname === '127.0.0.1') {
+    standaloneUrl.hostname = 'localhost';
+    window.location.replace(standaloneUrl.toString());
+    return null;
+  }
+
+  try {
+    const provider = new GoogleAuthProvider();
+    const result = await signInWithPopup(auth, provider);
+    hideBanner();
+    return result.user;
+  } catch (err) {
+    const code = err?.code || '';
+    if (
+      window.self !== window.top ||
+      code === 'auth/popup-blocked' ||
+      code === 'auth/popup-closed-by-user' ||
+      code === 'auth/cancelled-popup-request' ||
+      code === 'auth/unauthorized-domain'
+    ) {
+      showBanner(
+        `<span>无法在当前窗口完成 Google 登录（${escapeHtml(code || 'popup blocked')}）。</span>
+         <a href="${escapeHtml(standaloneUrl.toString())}" target="_blank" rel="noopener noreferrer">Open in Browser to Sign In</a>`
+      );
+    } else {
+      showBanner(`<span>登录失败：${escapeHtml(err?.message || String(err))}</span>`);
+    }
+    return null;
+  }
+}
+
+function renderAuthBar() {
+  if (state.user) {
+    const displayName = escapeHtml(state.user.displayName || state.user.email || '访客');
+    const avatarHtml = state.user.photoURL
+      ? `<img class="user-avatar" src="${escapeHtml(state.user.photoURL)}" alt="" referrerpolicy="no-referrer" />`
+      : '';
+    authBar.innerHTML = `
+      <span class="user-chip">
+        ${avatarHtml}
+        <span>${displayName}</span>
+      </span>
+      <button id="signout-btn" class="btn-outline btn-sm" type="button">退出</button>
+    `;
+    document.getElementById('signout-btn').addEventListener('click', async () => {
+      await signOut(auth);
+    });
+  } else {
+    authBar.innerHTML = `<button id="signin-btn" class="btn-outline btn-sm" type="button">Sign in with Google</button>`;
+    document.getElementById('signin-btn').addEventListener('click', () => {
+      ensureSignedIn();
+    });
+  }
+}
+
 function getFilteredProjects() {
   const q = state.query.trim().toLowerCase();
 
-  let list = CURSED_PROJECTS.filter((item) => {
+  let list = state.projects.filter((item) => {
     const matchCategory = state.category === 'all' || item.category === state.category;
     if (!matchCategory) return false;
     if (!q) return true;
@@ -205,7 +197,8 @@ function getFilteredProjects() {
       item.tagline,
       item.description,
       item.verdict,
-      ...item.tags,
+      item.ownerName,
+      ...(Array.isArray(item.tags) ? item.tags : []),
     ]
       .join(' ')
       .toLowerCase();
@@ -216,16 +209,29 @@ function getFilteredProjects() {
     list = [...list].sort((a, b) => b.madness - a.madness || b.genius - a.genius);
   } else if (state.sort === 'genius') {
     list = [...list].sort((a, b) => b.genius - a.genius || b.madness - a.madness);
+  } else if (state.sort === 'votes') {
+    list = [...list].sort(
+      (a, b) =>
+        (state.votesByProject.get(b.id) || 0) - (state.votesByProject.get(a.id) || 0) ||
+        b.madness - a.madness
+    );
   } else {
-    list = [...list].sort((a, b) => a.name.localeCompare(b.name));
+    list = [...list].sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
   }
 
   return list;
 }
 
 function renderCards() {
+  totalCount.textContent = String(state.projects.length);
+
+  if (!state.loaded) {
+    resultMeta.textContent = '正在同步档案库...';
+    return;
+  }
+
   const projects = getFilteredProjects();
-  resultMeta.textContent = `显示 ${projects.length} / ${CURSED_PROJECTS.length} 个项目`;
+  resultMeta.textContent = `显示 ${projects.length} / ${state.projects.length} 个项目`;
 
   if (projects.length === 0) {
     cardsGrid.innerHTML = '';
@@ -235,52 +241,103 @@ function renderCards() {
 
   emptyState.hidden = true;
   cardsGrid.innerHTML = projects
-    .map(
-      (p) => `
-      <article class="project-card">
+    .map((p) => {
+      const voteCount = state.votesByProject.get(p.id) || 0;
+      const voted = state.myVotes.has(p.id);
+      const isOwner = Boolean(state.user && p.ownerId === state.user.uid);
+      const tags = Array.isArray(p.tags) ? p.tags : [];
+
+      return `
+      <article class="project-card" data-id="${escapeHtml(p.id)}">
         <div class="card-top">
           <span class="card-cat">${escapeHtml(p.categoryLabel)}</span>
-          <span class="madness-badge">癫狂度 ${p.madness}%</span>
+          <span class="madness-badge">癫狂度 ${Number(p.madness) || 0}%</span>
         </div>
         <h3 class="card-title">${escapeHtml(p.name)}</h3>
         <p class="card-tagline">${escapeHtml(p.tagline)}</p>
         <p class="card-desc">${escapeHtml(p.description)}</p>
         <div class="meter-row">
-          <span>硬核 ${p.genius}</span>
+          <span>硬核 ${Number(p.genius) || 0}</span>
           <div class="meter-bar" aria-hidden="true">
-            <div class="meter-fill" style="width: ${p.madness}%"></div>
+            <div class="meter-fill" style="width: ${Math.min(100, Math.max(0, Number(p.madness) || 0))}%"></div>
           </div>
-          <span>离谱 ${p.madness}</span>
+          <span>离谱 ${Number(p.madness) || 0}</span>
         </div>
         <div class="card-tags">
-          ${p.tags.map((t) => `<span class="tag">#${escapeHtml(t)}</span>`).join('')}
+          ${tags.map((t) => `<span class="tag">#${escapeHtml(t)}</span>`).join('')}
         </div>
+        <div class="card-meta-author">收录者：${escapeHtml(p.ownerName || '匿名极客')} · 评语：${escapeHtml(p.verdict)}</div>
         <div class="card-footer">
-          <span class="card-verdict">评语：${escapeHtml(p.verdict)}</span>
+          <div class="card-footer-actions">
+            <button class="vote-btn ${voted ? 'voted' : ''}" data-action="vote" data-id="${escapeHtml(p.id)}" type="button">
+              🔥 ${voted ? '已点赞' : '够癫'} · ${voteCount}
+            </button>
+            ${
+              isOwner
+                ? `<button class="btn-danger-ghost" data-action="delete" data-id="${escapeHtml(p.id)}" type="button">删除</button>`
+                : ''
+            }
+          </div>
           <a class="card-link" href="${escapeHtml(p.url)}" target="_blank" rel="noopener noreferrer">围观 ↗</a>
         </div>
       </article>
-    `
-    )
+    `;
+    })
     .join('');
+}
+
+async function handleToggleVote(projectId) {
+  const user = await ensureSignedIn();
+  if (!user) return;
+
+  const voteId = `${user.uid}_${projectId}`;
+  const voteRef = doc(db, 'votes', voteId);
+
+  try {
+    if (state.myVotes.has(projectId)) {
+      await deleteDoc(voteRef);
+    } else {
+      await setDoc(voteRef, {
+        ownerId: user.uid,
+        projectId,
+        createdAt: Date.now(),
+      });
+    }
+  } catch (err) {
+    handleFirestoreError(err, OperationType.WRITE, `votes/${voteId}`);
+  }
+}
+
+async function handleDeleteProject(projectId) {
+  const user = await ensureSignedIn();
+  if (!user) return;
+  if (!window.confirm('确定删除你投稿的这个项目吗？')) return;
+
+  try {
+    await deleteDoc(doc(db, 'projects', projectId));
+  } catch (err) {
+    handleFirestoreError(err, OperationType.DELETE, `projects/${projectId}`);
+  }
 }
 
 let lastRandomId = null;
 function openRandomSpotlight() {
-  const pool = CURSED_PROJECTS.filter((p) => p.id !== lastRandomId);
-  const picked = pool[Math.floor(Math.random() * pool.length)] || CURSED_PROJECTS[0];
+  if (state.projects.length === 0) return;
+  const pool = state.projects.filter((p) => p.id !== lastRandomId);
+  const picked = pool[Math.floor(Math.random() * pool.length)] || state.projects[0];
   lastRandomId = picked.id;
+  const tags = Array.isArray(picked.tags) ? picked.tags : [];
 
   modalBody.innerHTML = `
     <div class="card-top">
       <span class="card-cat">${escapeHtml(picked.categoryLabel)}</span>
-      <span class="madness-badge">癫狂度 ${picked.madness}% · 硬核度 ${picked.genius}%</span>
+      <span class="madness-badge">癫狂度 ${Number(picked.madness) || 0}% · 硬核度 ${Number(picked.genius) || 0}%</span>
     </div>
     <h3 class="card-title" style="font-size: 1.5rem; margin-top: 6px;">${escapeHtml(picked.name)}</h3>
     <p class="card-tagline">${escapeHtml(picked.tagline)}</p>
     <p class="card-desc" style="margin-bottom: 14px;">${escapeHtml(picked.description)}</p>
     <div class="card-tags">
-      ${picked.tags.map((t) => `<span class="tag">#${escapeHtml(t)}</span>`).join('')}
+      ${tags.map((t) => `<span class="tag">#${escapeHtml(t)}</span>`).join('')}
     </div>
     <p class="card-verdict" style="margin: 0;">档案评语：${escapeHtml(picked.verdict)}</p>
   `;
@@ -291,51 +348,218 @@ function openRandomSpotlight() {
   }
 }
 
-searchInput.addEventListener('input', (e) => {
-  state.query = e.target.value;
-  clearBtn.hidden = !state.query;
-  renderCards();
-});
-
-clearBtn.addEventListener('click', () => {
-  state.query = '';
-  searchInput.value = '';
-  clearBtn.hidden = true;
-  renderCards();
-  searchInput.focus();
-});
-
-categoryPills.addEventListener('click', (e) => {
-  const btn = e.target.closest('.pill');
-  if (!btn) return;
-  state.category = btn.dataset.category;
-  categoryPills.querySelectorAll('.pill').forEach((el) => {
-    el.classList.toggle('active', el === btn);
+function bindEvents() {
+  searchInput.addEventListener('input', (e) => {
+    state.query = e.target.value;
+    clearBtn.hidden = !state.query;
+    renderCards();
   });
-  renderCards();
-});
 
-sortSelect.addEventListener('change', (e) => {
-  state.sort = e.target.value;
-  renderCards();
-});
-
-emptyResetBtn.addEventListener('click', () => {
-  state.query = '';
-  state.category = 'all';
-  searchInput.value = '';
-  clearBtn.hidden = true;
-  categoryPills.querySelectorAll('.pill').forEach((el) => {
-    el.classList.toggle('active', el.dataset.category === 'all');
+  clearBtn.addEventListener('click', () => {
+    state.query = '';
+    searchInput.value = '';
+    clearBtn.hidden = true;
+    renderCards();
+    searchInput.focus();
   });
-  renderCards();
-});
 
-randomBtn.addEventListener('click', openRandomSpotlight);
-modalReroll.addEventListener('click', openRandomSpotlight);
-modalClose.addEventListener('click', () => modal.close());
-modal.addEventListener('click', (e) => {
-  if (e.target === modal) modal.close();
-});
+  categoryPills.addEventListener('click', (e) => {
+    const btn = e.target.closest('.pill');
+    if (!btn) return;
+    state.category = btn.dataset.category;
+    categoryPills.querySelectorAll('.pill').forEach((el) => {
+      el.classList.toggle('active', el === btn);
+    });
+    renderCards();
+  });
 
-renderCards();
+  sortSelect.addEventListener('change', (e) => {
+    state.sort = e.target.value;
+    renderCards();
+  });
+
+  emptyResetBtn.addEventListener('click', () => {
+    state.query = '';
+    state.category = 'all';
+    searchInput.value = '';
+    clearBtn.hidden = true;
+    categoryPills.querySelectorAll('.pill').forEach((el) => {
+      el.classList.toggle('active', el.dataset.category === 'all');
+    });
+    renderCards();
+  });
+
+  cardsGrid.addEventListener('click', (e) => {
+    const btn = e.target.closest('button[data-action]');
+    if (!btn) return;
+    const action = btn.dataset.action;
+    const id = btn.dataset.id;
+    if (action === 'vote') {
+      handleToggleVote(id);
+    } else if (action === 'delete') {
+      handleDeleteProject(id);
+    }
+  });
+
+  randomBtn.addEventListener('click', openRandomSpotlight);
+  modalReroll.addEventListener('click', openRandomSpotlight);
+  modalClose.addEventListener('click', () => modal.close());
+  modal.addEventListener('click', (e) => {
+    if (e.target === modal) modal.close();
+  });
+
+  fMadness.addEventListener('input', () => {
+    fMadnessVal.textContent = fMadness.value;
+  });
+  fGenius.addEventListener('input', () => {
+    fGeniusVal.textContent = fGenius.value;
+  });
+
+  openSubmitBtn.addEventListener('click', () => {
+    submitError.hidden = true;
+    submitModal.showModal();
+  });
+  submitClose.addEventListener('click', () => submitModal.close());
+  submitCancelBtn.addEventListener('click', () => submitModal.close());
+  submitModal.addEventListener('click', (e) => {
+    if (e.target === submitModal) submitModal.close();
+  });
+
+  submitForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    submitError.hidden = true;
+
+    const user = await ensureSignedIn();
+    if (!user) return;
+
+    const formData = new FormData(submitForm);
+    const name = String(formData.get('name') || '').trim();
+    const category = String(formData.get('category') || 'stunt').trim();
+    const tagline = String(formData.get('tagline') || '').trim();
+    const description = String(formData.get('description') || '').trim();
+    const url = String(formData.get('url') || '').trim();
+    const verdict = String(formData.get('verdict') || '').trim();
+    const rawTags = String(formData.get('tags') || '');
+    const tags = rawTags
+      .split(/[,，\s]+/)
+      .map((t) => t.trim().slice(0, 30))
+      .filter(Boolean)
+      .slice(0, 8);
+    const madness = Math.min(100, Math.max(1, parseInt(String(formData.get('madness')), 10) || 90));
+    const genius = Math.min(100, Math.max(1, parseInt(String(formData.get('genius')), 10) || 85));
+
+    if (!/^https?:\/\/.+/i.test(url)) {
+      submitError.textContent = '链接必须以 http:// 或 https:// 开头。';
+      submitError.hidden = false;
+      return;
+    }
+
+    submitSaveBtn.disabled = true;
+    submitSaveBtn.textContent = '提交中...';
+
+    try {
+      await addDoc(collection(db, 'projects'), {
+        name,
+        category,
+        categoryLabel: CATEGORY_LABELS[category] || '硬核整活',
+        tagline,
+        description,
+        verdict,
+        url,
+        tags,
+        madness,
+        genius,
+        ownerId: user.uid,
+        ownerName: (user.displayName || '匿名极客').slice(0, 80),
+        createdAt: Date.now(),
+      });
+      submitForm.reset();
+      fMadnessVal.textContent = '90';
+      fGeniusVal.textContent = '85';
+      submitModal.close();
+    } catch (err) {
+      submitError.textContent = '提交失败，请检查输入或稍后重试。';
+      submitError.hidden = false;
+      handleFirestoreError(err, OperationType.CREATE, 'projects');
+    } finally {
+      submitSaveBtn.disabled = false;
+      submitSaveBtn.textContent = '🚀 提交入馆';
+    }
+  });
+}
+
+async function bootstrap() {
+  bindEvents();
+
+  if (window.location.hostname === '127.0.0.1') {
+    const normalized = new URL(window.location.href);
+    normalized.hostname = 'localhost';
+    window.location.replace(normalized.toString());
+    return;
+  }
+
+  let firebaseConfig;
+  try {
+    const res = await fetch('/firebase-config.json');
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    firebaseConfig = await res.json();
+  } catch (err) {
+    showBanner(`<span>无法加载应用配置：${escapeHtml(err.message)}</span>`);
+    return;
+  }
+
+  const app = initializeApp(firebaseConfig);
+  db = getFirestore(app, firebaseConfig.firestoreDatabaseId);
+  auth = getAuth(app);
+
+  onAuthStateChanged(auth, (user) => {
+    state.user = user;
+    renderAuthBar();
+    rebuildMyVotes();
+    renderCards();
+  });
+
+  onSnapshot(
+    query(collection(db, 'projects'), orderBy('createdAt', 'desc')),
+    (snap) => {
+      state.projects = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+      state.loaded = true;
+      renderCards();
+    },
+    (err) => handleFirestoreError(err, OperationType.LIST, 'projects')
+  );
+
+  onSnapshot(
+    collection(db, 'votes'),
+    (snap) => {
+      const counts = new Map();
+      const allVoteDocs = [];
+      snap.forEach((d) => {
+        const data = d.data();
+        allVoteDocs.push(data);
+        if (data.projectId) {
+          counts.set(data.projectId, (counts.get(data.projectId) || 0) + 1);
+        }
+      });
+      state.votesByProject = counts;
+      state._voteDocs = allVoteDocs;
+      rebuildMyVotes();
+      renderCards();
+    },
+    (err) => handleFirestoreError(err, OperationType.LIST, 'votes')
+  );
+}
+
+function rebuildMyVotes() {
+  const mine = new Set();
+  if (state.user && Array.isArray(state._voteDocs)) {
+    for (const v of state._voteDocs) {
+      if (v.ownerId === state.user.uid && v.projectId) {
+        mine.add(v.projectId);
+      }
+    }
+  }
+  state.myVotes = mine;
+}
+
+bootstrap();

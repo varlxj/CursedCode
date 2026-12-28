@@ -1,0 +1,129 @@
+{
+  "entities": {
+    "Project": {
+      "title": "Cursed Software Project",
+      "description": "A wild, rebellious, funny, or unhinged software project in the CursedCode archive.",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Project title",
+          "maxLength": 80
+        },
+        "category": {
+          "type": "string",
+          "description": "Category key: lang, stunt, anti, or art",
+          "pattern": "^(lang|stunt|anti|art)$"
+        },
+        "categoryLabel": {
+          "type": "string",
+          "description": "Localized display label for category",
+          "maxLength": 20
+        },
+        "tagline": {
+          "type": "string",
+          "description": "Short punchy one-line pitch",
+          "maxLength": 140
+        },
+        "description": {
+          "type": "string",
+          "description": "Detailed explanation of why the project is wild or unhinged",
+          "maxLength": 1000
+        },
+        "verdict": {
+          "type": "string",
+          "description": "Short editorial verdict",
+          "maxLength": 100
+        },
+        "url": {
+          "type": "string",
+          "description": "Project homepage or repository URL",
+          "maxLength": 500,
+          "pattern": "^https?://.+$"
+        },
+        "tags": {
+          "type": "array",
+          "description": "Up to 8 short topic tags",
+          "items": {
+            "type": "string",
+            "maxLength": 30
+          },
+          "maxItems": 8
+        },
+        "madness": {
+          "type": "integer",
+          "description": "Cursedness / madness score from 1 to 100",
+          "minimum": 1,
+          "maximum": 100
+        },
+        "genius": {
+          "type": "integer",
+          "description": "Technical brilliance score from 1 to 100",
+          "minimum": 1,
+          "maximum": 100
+        },
+        "ownerId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the submitter (or curator ID for seeded items)",
+          "maxLength": 128
+        },
+        "ownerName": {
+          "type": "string",
+          "description": "Display name of the submitter",
+          "maxLength": 80
+        },
+        "createdAt": {
+          "type": "integer",
+          "description": "Creation timestamp in epoch milliseconds"
+        }
+      },
+      "required": [
+        "name",
+        "category",
+        "categoryLabel",
+        "tagline",
+        "description",
+        "verdict",
+        "url",
+        "tags",
+        "madness",
+        "genius",
+        "ownerId",
+        "ownerName",
+        "createdAt"
+      ]
+    },
+    "Vote": {
+      "title": "Project Upvote",
+      "description": "A single user's vote endorsing a cursed project. Document ID is {ownerId}_{projectId}.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the voter",
+          "maxLength": 128
+        },
+        "projectId": {
+          "type": "string",
+          "description": "ID of the voted project document",
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "integer",
+          "description": "Vote timestamp in epoch milliseconds"
+        }
+      },
+      "required": ["ownerId", "projectId", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/projects/{projectId}": {
+      "schema": "Project",
+      "description": "Publicly readable catalog of cursed software projects; authenticated users can submit and manage their own entries."
+    },
+    "/votes/{voteId}": {
+      "schema": "Vote",
+      "description": "Publicly readable vote records keyed by {uid}_{projectId}; authenticated users can create or remove only their own vote."
+    }
+  }
+}

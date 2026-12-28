@@ -1,0 +1,121 @@
+rules_version = '2';
+
+// Assumed Data Model:
+// Collection projects (ID: auto-ID or slug) ->
+//   name: string (required, 1..80)
+//   category: string (required, 'lang' | 'stunt' | 'anti' | 'art')
+//   categoryLabel: string (required, 1..20)
+//   tagline: string (required, 1..140)
+//   description: string (required, 1..1000)
+//   verdict: string (required, 1..100)
+//   url: string (required, http/https URL, <= 500)
+//   tags: list (required, <= 8 items)
+//   madness: int (required, 1..100)
+//   genius: int (required, 1..100)
+//   ownerId: string (required, immutable, 1..128)
+//   ownerName: string (required, 1..80)
+//   createdAt: int (required, immutable, > 0)
+//
+// Collection votes (ID: {ownerId}_{projectId}) ->
+//   ownerId: string (required, immutable, == request.auth.uid, 1..128)
+//   projectId: string (required, immutable, references existing projects/{projectId}, 1..128)
+//   createdAt: int (required, immutable, > 0)
+//
+// Access Matrix:
+// Collection projects ->
+//   get, list: public (public software archive catalog, contains no PII)
+//   create: authenticated user (ownerId == request.auth.uid, schema validated)
+//   update: owner only (resource.data.ownerId == request.auth.uid, ownerId & createdAt immutable, schema validated)
+//   delete: owner only (resource.data.ownerId == request.auth.uid)
+//
+// Collection votes ->
+//   get, list: public (public vote counts, contains no PII)
+//   create: authenticated user (ownerId == request.auth.uid, voteId == uid + '_' + projectId, target project exists, schema validated)
+//   update: denied (toggle votes via create/delete only)
+//   delete: owner only (resource.data.ownerId == request.auth.uid)
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function hasRequiredFields(data, fields) {
+      return data.keys().hasAll(fields);
+    }
+
+    function hasOnlyAllowedFields(data, fields) {
+      return data.keys().hasOnly(fields);
+    }
+
+    function areImmutableFieldsUnchanged(fields) {
+      return !request.resource.data.diff(resource.data).affectedKeys().hasAny(fields);
+    }
+
+    function isValidUrl(url) {
+      return url is string
+        && url.size() >= 10
+        && url.size() <= 500
+        && (url.matches("^https://.*") || url.matches("^http://.*"));
+    }
+
+    function isValidProject(data) {
+      return hasRequiredFields(data, [
+          'name', 'category', 'categoryLabel', 'tagline', 'description',
+          'verdict', 'url', 'tags', 'madness', 'genius',
+          'ownerId', 'ownerName', 'createdAt'
+        ])
+        && hasOnlyAllowedFields(data, [
+          'name', 'category', 'categoryLabel', 'tagline', 'description',
+          'verdict', 'url', 'tags', 'madness', 'genius',
+          'ownerId', 'ownerName', 'createdAt'
+        ])
+        && data.name is string && data.name.size() >= 1 && data.name.size() <= 80
+        && data.category is string && data.category in ['lang', 'stunt', 'anti', 'art']
+        && data.categoryLabel is string && data.categoryLabel.size() >= 1 && data.categoryLabel.size() <= 20
+        && data.tagline is string && data.tagline.size() >= 1 && data.tagline.size() <= 140
+        && data.description is string && data.description.size() >= 1 && data.description.size() <= 1000
+        && data.verdict is string && data.verdict.size() >= 1 && data.verdict.size() <= 100
+        && isValidUrl(data.url)
+        && data.tags is list && data.tags.size() <= 8
+        && data.madness is int && data.madness >= 1 && data.madness <= 100
+        && data.genius is int && data.genius >= 1 && data.genius <= 100
+        && data.ownerId is string && data.ownerId.size() >= 1 && data.ownerId.size() <= 128
+        && data.ownerName is string && data.ownerName.size() >= 1 && data.ownerName.size() <= 80
+        && data.createdAt is int && data.createdAt > 0;
+    }
+
+    function isValidVote(data) {
+      return hasRequiredFields(data, ['ownerId', 'projectId', 'createdAt'])
+        && hasOnlyAllowedFields(data, ['ownerId', 'projectId', 'createdAt'])
+        && data.ownerId is string && data.ownerId.size() >= 1 && data.ownerId.size() <= 128
+        && data.projectId is string && data.projectId.size() >= 1 && data.projectId.size() <= 128
+        && data.createdAt is int && data.createdAt > 0;
+    }
+
+    match /projects/{projectId} {
+      allow get, list: if true;
+      allow create: if isAuthenticated()
+        && request.resource.data.ownerId == request.auth.uid
+        && isValidProject(request.resource.data);
+      allow update: if isAuthenticated()
+        && resource.data.ownerId == request.auth.uid
+        && areImmutableFieldsUnchanged(['ownerId', 'createdAt'])
+        && isValidProject(request.resource.data);
+      allow delete: if isAuthenticated()
+        && resource.data.ownerId == request.auth.uid;
+    }
+
+    match /votes/{voteId} {
+      allow get, list: if true;
+      allow create: if isAuthenticated()
+        && request.resource.data.ownerId == request.auth.uid
+        && voteId == request.auth.uid + '_' + request.resource.data.projectId
+        && exists(/databases/$(database)/documents/projects/$(request.resource.data.projectId))
+        && isValidVote(request.resource.data);
+      allow update: if false;
+      allow delete: if isAuthenticated()
+        && resource.data.ownerId == request.auth.uid;
+    }
+  }
+}

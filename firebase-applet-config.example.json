@@ -1,0 +1,7 @@
+{
+  "projectId": "your-gcp-project-id",
+  "appId": "1:000000000000:web:example",
+  "apiKey": "your-firebase-web-api-key",
+  "authDomain": "your-gcp-project-id.firebaseapp.com",
+  "firestoreDatabaseId": "cursedcode-db"
+}

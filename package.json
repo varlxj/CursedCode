@@ -1,10 +1,13 @@
 {
   "name": "cursedcode",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "description": "CursedCode — 搜索全网最离经叛道、有趣、癫狂的软件项目",
   "scripts": {
     "start": "node server.js"
+  },
+  "dependencies": {
+    "firebase-admin": "^13.2.0"
   },
   "engines": {
     "node": ">=22.0.0"

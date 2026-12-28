@@ -4,15 +4,19 @@
 
 🌐 **在线访问**：https://cursedcode.cloud.run
 
-## 当前版本 (v0.1)
+## 当前版本 (v0.2)
 
-- 零外部依赖的 Node.js HTTP 服务 ([`server.js`](./server.js))
-- 首批 12 个经典异端软件样本（TempleOS、DoomPDF、Suicide Linux、Malbolge、Whitespace、ArnoldC、Piet 等）
-- 支持实时关键词检索、分类筛选、按癫狂度/硬核度排序及「随机抽一个癫狂项目」弹窗
+- **实时档案库（Firestore）**：所有项目与点赞投票均持久化存储在 Firestore，支持实时同步
+- **社区投稿 & 点赞（Google 登录）**：访客可免登录自由浏览、检索、随机抽取；投稿新项目或点赞「🔥 够癫」时自动触发 Google 登录
+- **最小权限安全规则**：见 [`firestore.rules`](./firestore.rules) 与数据模型蓝图 [`firebase-blueprint.json`](./firebase-blueprint.json)
 
 ## 本地运行
 
+1. 复制 [`firebase-applet-config.example.json`](./firebase-applet-config.example.json) 为 `firebase-applet-config.json` 并填入你的项目配置。
+2. 安装依赖并启动：
+
 ```bash
+npm install
 npm start
 ```
 
